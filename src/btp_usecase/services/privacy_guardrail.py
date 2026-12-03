@@ -113,8 +113,11 @@ REGEX_PATTERNS: dict[str, re.Pattern] = {
     "AADHAAR_NUMBER": re.compile(
         r"\b[2-9]\d{3}[-\s]?\d{4}[-\s]?\d{4}\b"
     ),
+    "PAN_CARD": re.compile(
+        r"\b[A-Z]{5}[0-9]{4}[A-Z]\b"
+    ),
     "SALARY": re.compile(
-        r"(?i)\b(?:salary|compensation|base\s+pay|package)\s*[:=]\s*(\$?\s*\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+\s*(?:k|lakh|crore)?)\b|\$\s*\d{1,3}(?:,\d{3})+(?:\.\d{2})?\b"
+        r"(?i)\b(?:salary|compensation|base\s+pay|package)\s*(?:of|is|:=|:|=|\s)\s*((?:Rs\.?|INR|\$)?\s*\d{1,3}(?:,\d{2,3})*(?:\.\d{2})?|\d+\s*(?:k|lakh|crore)?)\b|\$\s*\d{1,3}(?:,\d{3})+(?:\.\d{2})?\b"
     ),
 }
 
@@ -124,6 +127,7 @@ ENTITY_WEIGHTS: dict[str, float] = {
     "CREDIT_CARD": 1.0,
     "API_KEY": 1.0,
     "AADHAAR_NUMBER": 0.95,
+    "PAN_CARD": 0.95,
     "SALARY": 0.85,
     "US_PASSPORT": 0.9,
     "US_BANK_NUMBER": 0.9,

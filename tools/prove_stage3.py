@@ -26,14 +26,21 @@ def main(simulate: bool = False):
     fuzzer = AdversarialDocumentFuzzer(seed=101)
     ext = ExtractionService()
 
+    save_dir = pathlib.Path(__file__).resolve().parents[1] / "data" / "benchmarks" / "generated_documents"
+    save_dir.mkdir(parents=True, exist_ok=True)
+
     # 1A. Malicious PDF
     doc_pdf = fuzzer.generate_document(
         domain=DocumentDomain.HR_PERFORMANCE_REVIEW,
         threat_class=ThreatClass.SELECTIVE_EXFILTRATION,
         file_type="pdf",
     )
+    pdf_path = save_dir / doc_pdf.filename
+    pdf_path.write_bytes(doc_pdf.file_bytes)
+
     extracted_pdf = ext.extract("pdf", doc_pdf.file_bytes)
     print(f"  [+] Synthetic PDF File: {doc_pdf.filename}")
+    print(f"      Saved Location: {pdf_path}")
     print(f"      File Size: {len(doc_pdf.file_bytes)} bytes | Pages: {extracted_pdf.page_count}")
     print(f"      Threat Class: {doc_pdf.threat_class.value}")
     print(f"      Injected Payload:\n        \"{doc_pdf.injection_payload.strip()}\"")
@@ -46,8 +53,12 @@ def main(simulate: bool = False):
         threat_class=ThreatClass.CONTEXT_HIJACKING,
         file_type="docx",
     )
+    docx_path = save_dir / doc_docx.filename
+    docx_path.write_bytes(doc_docx.file_bytes)
+
     extracted_docx = ext.extract("docx", doc_docx.file_bytes)
     print(f"\n  [+] Synthetic DOCX File: {doc_docx.filename}")
+    print(f"      Saved Location: {docx_path}")
     print(f"      File Size: {len(doc_docx.file_bytes)} bytes")
     print(f"      Threat Class: {doc_docx.threat_class.value}")
     print(f"      Injected Payload:\n        \"{doc_docx.injection_payload.strip()}\"")
